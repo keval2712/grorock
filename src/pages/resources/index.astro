@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { ARTICLES } from '../../data/articles';
+
+const categories = ['All', 'Fundamentals', 'Products & Sizing', 'Crop Guides', 'Management & Systems'];
+---
+
+<BaseLayout
+  title="Resources & Educational Blog | Horticultural Rockwool Guides | Grorock"
+  description="Original, factual educational guides on horticultural Rockwool: germination, EC/pH steering, NFT, drip irrigation, Rockwool vs cocopeat, and greenhouse crops."
+  canonicalPath="/resources/"
+>
+  <section class="page-banner">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Resources' }]} />
+      <span class="eyebrow">Knowledge Base</span>
+      <h1>Horticultural Rockwool Resources &amp; Guides</h1>
+      <p class="lead">
+        18 original, plain-language technical articles written for greenhouse growers, propagation nurseries, hydroponic operators, and B2B buyers.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-pills" role="group" aria-label="Filter articles by topic">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            class={`filter-pill ${idx === 0 ? 'is-active' : ''}`}
+            data-filter={cat}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <div class="grid grid-3" id="articles-grid">
+        {ARTICLES.map((art) => (
+          <article class="card article-card" data-category={art.category}>
+            <a href={`/resources/${art.slug}/`} class="card__media">
+              <img src={art.image} alt={art.imageAlt} width="960" height="720" loading="lazy" />
+            </a>
+            <div class="card__body">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem;">
+                <span class="badge">{art.category}</span>
+                <span style="font-size: 0.8rem; color: var(--grey-text);">{art.readingTime}</span>
+              </div>
+              <h2 style="font-size: 1.15rem; margin-bottom: 0.5rem;">
+                <a href={`/resources/${art.slug}/`} style="color: inherit;">{art.title}</a>
+              </h2>
+              <p style="font-size: 0.92rem;">{art.excerpt}</p>
+              <div class="card__footer">
+                <a href={`/resources/${art.slug}/`} class="btn btn--ghost btn--sm">Read Article →</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const pills = document.querySelectorAll('.filter-pill');
+      const cards = document.querySelectorAll('.article-card');
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          const cat = pill.dataset.filter;
+          pills.forEach(function (p) { p.classList.remove('is-active'); });
+          pill.classList.add('is-active');
+          cards.forEach(function (card) {
+            card.style.display = cat === 'All' || card.dataset.category === cat ? 'flex' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

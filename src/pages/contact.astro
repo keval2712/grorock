@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Contact Us & Sample Requests | Grorock Horticultural Rockwool"
+  description="Contact Grorock in India for horticultural Rockwool product enquiries, commercial sample requests, custom dimensions, and international B2B partnerships via info.grorock@gmail.com."
+  canonicalPath="/contact/"
+>
+  <section class="page-banner">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Contact Us' }]} />
+      <span class="eyebrow">Get in Touch</span>
+      <h1>Contact Grorock</h1>
+      <p class="lead">
+        Reach our India-based team for product specifications, wholesale pricing, custom sizing enquiries, or commercial sample evaluation.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-3" style="margin-bottom: 3rem;">
+        <div class="card" style="padding: 1.5rem;">
+          <h3>Direct Business Email</h3>
+          <p style="font-size: 0.94rem;">Official email for all domestic &amp; international enquiries:</p>
+          <a href={`mailto:${SITE.email}`} class="btn btn--primary btn--sm" style="margin-top: auto;">
+            Email {SITE.email}
+          </a>
+        </div>
+
+        <div class="card" style="padding: 1.5rem;">
+          <h3>Origin &amp; Supply</h3>
+          <p style="font-size: 0.94rem; margin-bottom: 0.4rem;"><strong>Brand:</strong> {SITE.brandName}</p>
+          <p style="font-size: 0.94rem; margin-bottom: 0.4rem;"><strong>Country:</strong> {SITE.country}</p>
+          <p style="font-size: 0.9rem; margin-bottom: 0;">
+            <strong>Market Focus:</strong> India &amp; Global B2B Supply
+          </p>
+        </div>
+
+        <div class="card" style="padding: 1.5rem;">
+          <h3>Full Quotation Form</h3>
+          <p style="font-size: 0.94rem;">
+            Ready with target dimensions, quantity, and destination port? Use our dedicated B2B Quote form.
+          </p>
+          <a href="/request-a-quote/" class="btn btn--outline btn--sm" style="margin-top: auto;">
+            Open Request a Quote →
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="gap: 2rem; align-items: start;">
+        <EnquiryForm
+          formId="product-enquiry-form"
+          enquiryType="Product Enquiry"
+          heading="Product & General Enquiry Form"
+          subheading="Ask about product grades, active SKU sizes, technical data sheets, or distribution partnerships."
+        />
+
+        <EnquiryForm
+          formId="sample-request-form"
+          enquiryType="Sample Request"
+          heading="Commercial Sample Request Form"
+          subheading="Request evaluation samples of Grorock starter plugs, cubes, grow blocks, or slabs for nursery or greenhouse trials."
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

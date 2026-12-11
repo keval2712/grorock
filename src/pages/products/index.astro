@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { PRODUCTS } from '../../data/products';
+import { SITE } from '../../config/site';
+---
+
+<BaseLayout
+  title="Horticultural Rockwool Products | Starter Plugs, Cubes, Blocks & Slabs | Grorock"
+  description="Browse Grorock horticultural-grade Rockwool products: starter plugs, starter cubes, grow blocks, grow slabs, and custom-cut formats for hydroponics and greenhouses."
+  canonicalPath="/products/"
+>
+  <section class="page-banner">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Products' }]} />
+      <span class="eyebrow">Product Portfolio</span>
+      <h1>Horticultural Rockwool Products</h1>
+      <p class="lead">
+        Complete soilless growing-media formats engineered for seed germination, nursery propagation, hydroponic channels, and commercial greenhouse cultivation.
+      </p>
+      <div class="btn-group" style="margin-top: 1.25rem;">
+        <a href={SITE.cataloguePdfUrl} class="btn btn--primary btn--sm" download>Download PDF Catalogue</a>
+        <a href="/technical-specifications/" class="btn btn--outline btn--sm">View Technical Specifications</a>
+        <a href="/request-a-quote/" class="btn btn--accent btn--sm">Request a Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="notice-box">
+        <strong>B2B Sizing &amp; Batch Data:</strong> Standard commercial formats, custom cutting tolerances, carton quantities, and batch Technical Data Sheets are confirmed directly upon enquiry via{' '}
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </div>
+
+      <div class="grid grid-3">
+        {PRODUCTS.map((product) => (
+          <ProductCard product={product} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

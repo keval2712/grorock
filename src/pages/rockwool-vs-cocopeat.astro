@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const comparisonRows = [
+  {
+    factor: 'Material Origin',
+    rockwool: 'Manufactured inorganic mineral fibre spun from melted basaltic rock and chalk with a small amount of binder and wetting agent.',
+    cocopeat: 'Organic agricultural by-product derived from processed coconut husks (coir pith and coir fibre).',
+  },
+  {
+    factor: 'Physical Structure',
+    rockwool: 'Engineered, uniform fibrous matrix with rigid cube, block, or slab geometry that resists settling.',
+    cocopeat: 'Granular/fibrous compressed pith and chip blends; structural stability varies by sieve grade and husk age.',
+  },
+  {
+    factor: 'Water Retention',
+    rockwool: 'Holds high available water in capillary pores while draining excess gravitational water quickly.',
+    cocopeat: 'High water-holding capacity; fine pith retains moisture longer between irrigation cycles.',
+  },
+  {
+    factor: 'Air-Filled Porosity',
+    rockwool: 'High, consistent air-filled porosity after free drainage, supporting vigorous root oxygenation.',
+    cocopeat: 'Depends strongly on pith-to-chip ratio and compaction; fine grades can lose air space over multi-year cycles.',
+  },
+  {
+    factor: 'pH Management',
+    rockwool: 'Negligible pH buffering; initial slightly alkaline reaction is conditioned before planting, then pH follows fertigation feed closely.',
+    cocopeat: 'Naturally slightly acidic to near-neutral with stronger organic buffering against sudden pH shifts.',
+  },
+  {
+    factor: 'EC Management',
+    rockwool: 'Very low natural salt load and zero cation exchange; responds immediately to flushing or EC steering.',
+    cocopeat: 'Raw coir can contain sodium/potassium salts unless properly washed and calcium-nitrate buffered prior to supply.',
+  },
+  {
+    factor: 'Nutrient Management',
+    rockwool: 'Completely inert; 100% of nutrients supplied via nutrient solution without ion exchange interference.',
+    cocopeat: 'Exhibits cation exchange capacity (CEC), adsorbing/releasing calcium, magnesium, and potassium ions.',
+  },
+  {
+    factor: 'Product Consistency',
+    rockwool: 'Tight dimensional and batch-to-batch uniformity suitable for automated seeding, net pots, and precision gutters.',
+    cocopeat: 'Natural agricultural variation requires rigorous supplier grading, washing, and moisture QC.',
+  },
+  {
+    factor: 'Irrigation Management',
+    rockwool: 'Favors frequent, small automated pulse irrigation with monitored leachate drainage.',
+    cocopeat: 'More forgiving of slightly longer intervals between irrigation events due to higher moisture buffering.',
+  },
+  {
+    factor: 'Crop Applications',
+    rockwool: 'Widely used in NFT/DWC leafy greens (plugs/cubes), nursery propagation, and precision greenhouse tomato, cucumber, capsicum, strawberry, rose, and gerbera slabs.',
+    cocopeat: 'Widely used in greenhouse grow bags for fruiting vegetables, berries, potting mixes, and polyhouses with manual or semi-automated drip.',
+  },
+  {
+    factor: 'Reuse',
+    rockwool: 'Primarily single-cycle for propagation/high-hygiene crops; some multi-season floriculture or commercial steaming reuse where sanitation allows.',
+    cocopeat: 'Often reused across multiple crop cycles in polyhouses or incorporated into soil beds after cropping.',
+  },
+  {
+    factor: 'Disposal & End-of-Life',
+    rockwool: 'Non-biodegradable mineral material; requires local agricultural waste collection, industrial mineral recycling where available, or approved inert disposal.',
+    cocopeat: 'Biodegradable organic material that can be composted or amended into agricultural soils.',
+  },
+];
+---
+
+<BaseLayout
+  title="Rockwool vs Cocopeat | Objective Hydroponic Growing Media Comparison | Grorock"
+  description="An honest, technical comparison of horticultural Rockwool and cocopeat across physical structure, water retention, air-filled porosity, pH/EC control, reuse, and disposal."
+  canonicalPath="/rockwool-vs-cocopeat/"
+>
+  <section class="page-banner">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Rockwool vs Cocopeat' }]} />
+      <span class="eyebrow">Substrate Comparison</span>
+      <h1>Horticultural Rockwool vs. Cocopeat</h1>
+      <p class="lead">
+        A balanced agronomic comparison between manufactured mineral Rockwool and organic coconut-husk cocopeat to help commercial growers choose the right medium for their system.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="notice-box">
+        <strong>Balanced Assessment:</strong> Rockwool is a manufactured mineral growing medium, while cocopeat is an organic growing medium derived from coconut husk. <strong>Neither is universally better.</strong> Suitability depends on crop type, irrigation precision, water quality, climate, grower preference, product quality, and local disposal pathways.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 18%;">Comparison Factor</th>
+              <th style="width: 41%;">Horticultural Rockwool (Mineral Stone Wool)</th>
+              <th style="width: 41%;">Cocopeat (Organic Coconut Coir)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparisonRows.map((row) => (
+              <tr>
+                <td><strong>{row.factor}</strong></td>
+                <td>{row.rockwool}</td>
+                <td>{row.cocopeat}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-2" style="gap: 1.5rem; margin-top: 2rem;">
+        <div class="card" style="padding: 1.5rem;">
+          <h3>When Growers Typically Prefer Rockwool</h3>
+          <ul>
+            <li>Automated NFT channels, DWC rafts, and vertical racks where clean, non-shedding starter cubes prevent pump/filter clogging</li>
+            <li>High-tech greenhouses with precision pulse drip fertigation seeking rapid EC/pH steering</li>
+            <li>Propagation nurseries demanding uniform cell/cube geometry and zero weed seeds</li>
+          </ul>
+        </div>
+        <div class="card" style="padding: 1.5rem;">
+          <h3>When Growers Typically Prefer Cocopeat</h3>
+          <ul>
+            <li>Polyhouses or farms with less frequent irrigation cycles needing extra moisture and cation buffering</li>
+            <li>Regions with reliable buffered coir supply and on-farm organic composting/soil-amendment reuse</li>
+            <li>Long-cycle container crops where organic biodegradation at end-of-life is prioritized</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

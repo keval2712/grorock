@@ -1,0 +1,292 @@
+---
+import { SITE } from '../config/site';
+
+export interface Props {
+  formId?: string;
+  enquiryType?: 'Request a Quote' | 'Product Enquiry' | 'Sample Request' | 'Custom Product Enquiry';
+  heading?: string;
+  subheading?: string;
+  defaultProduct?: string;
+  compact?: boolean;
+}
+
+const {
+  formId = 'grorock-enquiry-form',
+  enquiryType = 'Request a Quote',
+  heading = 'B2B Quotation & Supply Enquiry',
+  subheading = 'Share your product, dimension, crop, and destination requirements. Enquiries are routed directly to info.grorock@gmail.com.',
+  defaultProduct = '',
+  compact = false,
+} = Astro.props;
+---
+
+<div class="form-card" id={`${formId}-wrapper`}>
+  {heading && <h2 style="margin-bottom: 0.4rem;">{heading}</h2>}
+  {subheading && <p style="font-size: 0.95rem; margin-bottom: 1.5rem;">{subheading}</p>}
+
+  <form
+    id={formId}
+    action={SITE.formAction}
+    method="POST"
+    class="grorock-enquiry-form"
+    data-ajax-action={SITE.formAjaxAction}
+    data-email={SITE.email}
+    data-enquiry-type={enquiryType}
+  >
+    <!-- FormSubmit static-form configuration fields -->
+    <input type="hidden" name="_subject" value={`Grorock ${enquiryType} — Website Submission`} />
+    <input type="hidden" name="_template" value="table" />
+    <input type="hidden" name="_captcha" value="false" />
+    <input type="hidden" name="Enquiry Type" value={enquiryType} />
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+    <div class="form-grid form-grid--2">
+      <div class="form-field">
+        <label for={`${formId}-name`}>Full Name *</label>
+        <input id={`${formId}-name`} name="Full Name" type="text" required placeholder="e.g., Rajesh Patel" />
+      </div>
+
+      <div class="form-field">
+        <label for={`${formId}-company`}>Company Name *</label>
+        <input id={`${formId}-company`} name="Company Name" type="text" required placeholder="e.g., GreenLeaf Hydroponics Pvt. Ltd." />
+      </div>
+
+      <div class="form-field">
+        <label for={`${formId}-email`}>Business Email *</label>
+        <input id={`${formId}-email`} name="Business Email" type="email" required placeholder="name@company.com" />
+      </div>
+
+      <div class="form-field">
+        <label for={`${formId}-phone`}>Phone Number</label>
+        <input id={`${formId}-phone`} name="Phone Number" type="tel" placeholder="+91 ..." />
+      </div>
+
+      <div class="form-field">
+        <label for={`${formId}-country`}>Country *</label>
+        <input id={`${formId}-country`} name="Country" type="text" required placeholder="e.g., India, Netherlands, UAE" />
+      </div>
+
+      <div class="form-field">
+        <label for={`${formId}-city`}>City</label>
+        <input id={`${formId}-city`} name="City" type="text" placeholder="e.g., Pune, Bengaluru, Rotterdam" />
+      </div>
+
+      <div class="form-field">
+        <label for={`${formId}-customer-type`}>Customer Type *</label>
+        <select id={`${formId}-customer-type`} name="Customer Type" required>
+          <option value="">Select customer type...</option>
+          <option value="Hydroponic Grower">Hydroponic Grower</option>
+          <option value="Commercial Greenhouse">Commercial Greenhouse</option>
+          <option value="Plant Nursery">Plant Nursery</option>
+          <option value="Seed Company">Seed Company</option>
+          <option value="Propagation Company">Propagation Company</option>
+          <option value="Vegetable Producer">Vegetable Producer</option>
+          <option value="Floriculture Company">Floriculture Company</option>
+          <option value="Agricultural Distributor">Agricultural Distributor</option>
+          <option value="Wholesale Supplier">Wholesale Supplier</option>
+          <option value="Importer">Importer</option>
+          <option value="Greenhouse Project Company">Greenhouse Project Company</option>
+          <option value="Hydroponic Equipment Dealer">Hydroponic Equipment Dealer</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for={`${formId}-product`}>Product Required *</label>
+        <select id={`${formId}-product`} name="Product Required" required>
+          <option value="">Select product format...</option>
+          <option value="Rockwool Starter Plugs" selected={defaultProduct === 'Rockwool Starter Plugs'}>Rockwool Starter Plugs</option>
+          <option value="Rockwool Starter Cubes" selected={defaultProduct === 'Rockwool Starter Cubes'}>Rockwool Starter Cubes</option>
+          <option value="Rockwool Grow Blocks" selected={defaultProduct === 'Rockwool Grow Blocks'}>Rockwool Grow Blocks</option>
+          <option value="Rockwool Grow Slabs" selected={defaultProduct === 'Rockwool Grow Slabs'}>Rockwool Grow Slabs</option>
+          <option value="Custom Rockwool Products" selected={defaultProduct === 'Custom Rockwool Products'}>Custom Rockwool Products (Cutting / Punching / OEM)</option>
+          <option value="Full Range / Mixed Order">Full Range / Mixed Order</option>
+        </select>
+      </div>
+
+      {!compact && (
+        <>
+          <div class="form-field">
+            <label for={`${formId}-crop`}>Crop Application</label>
+            <input id={`${formId}-crop`} name="Crop Application" type="text" placeholder="e.g., Tomato, Cucumber, Lettuce, Rose" />
+          </div>
+
+          <div class="form-field">
+            <label for={`${formId}-dimensions`}>Required Dimensions (mm)</label>
+            <input id={`${formId}-dimensions`} name="Required Dimensions" type="text" placeholder="e.g., 36×36 mm cubes, 100×100 mm blocks, custom" />
+          </div>
+
+          <div class="form-field">
+            <label for={`${formId}-quantity`}>Estimated Quantity</label>
+            <input id={`${formId}-quantity`} name="Quantity" type="text" placeholder="e.g., 10,000 cubes / 2 pallets / 1×20ft container" />
+          </div>
+
+          <div class="form-field">
+            <label for={`${formId}-frequency`}>Order Frequency</label>
+            <select id={`${formId}-frequency`} name="Order Frequency">
+              <option value="">Select frequency...</option>
+              <option value="One-Time / Trial Evaluation">One-Time / Trial Evaluation</option>
+              <option value="Monthly">Monthly</option>
+              <option value="Quarterly">Quarterly</option>
+              <option value="Seasonal / Annual Supply">Seasonal / Annual Supply</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for={`${formId}-packaging`}>Packaging Preference</label>
+            <select id={`${formId}-packaging`} name="Packaging Preference">
+              <option value="">Select packaging...</option>
+              <option value="Standard Master Cartons">Standard Master Cartons</option>
+              <option value="Poly-Wrapped Sleeves / Bundles">Poly-Wrapped Sleeves / Bundles</option>
+              <option value="Palletized Export Packaging">Palletized Export Packaging</option>
+              <option value="Custom / Private-Label Packaging (Subject to MOQ)">Custom / Private-Label Packaging (Subject to MOQ)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for={`${formId}-destination`}>Destination Country</label>
+            <input id={`${formId}-destination`} name="Destination Country" type="text" placeholder="e.g., India, UAE, Netherlands, Australia" />
+          </div>
+        </>
+      )}
+
+      <div class="form-field form-field--full">
+        <label for={`${formId}-message`}>Message / Technical Notes *</label>
+        <textarea
+          id={`${formId}-message`}
+          name="Message"
+          rows="4"
+          required
+          placeholder="Specify planting hole requirements, wrapping preferences, sample evaluation goals, or shipping port."
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="btn-group" style="margin-top: 1.35rem;">
+      <button type="submit" class="btn btn--primary">
+        Submit {enquiryType}
+      </button>
+      <button type="button" class="btn btn--outline js-mailto-fallback">
+        Open Pre-Filled Email ({SITE.email})
+      </button>
+    </div>
+
+    <p style="font-size: 0.82rem; margin-top: 0.75rem; margin-bottom: 0;">
+      Direct email fallback:{' '}
+      <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Grorock ${enquiryType}`)}`}>
+        {SITE.email}
+      </a>. We never fabricate automated responses; all enquiries are handled directly by the Grorock team.
+    </p>
+
+    <div class="form-status js-form-status" role="status" aria-live="polite"></div>
+  </form>
+</div>
+
+<script is:inline>
+  (function () {
+    if (window.__grorockFormInit) return;
+    window.__grorockFormInit = true;
+
+    function buildMailto(form) {
+      const email = form.dataset.email || 'info.grorock@gmail.com';
+      const type = form.dataset.enquiryType || 'Enquiry';
+      const fd = new FormData(form);
+      const lines = [];
+      fd.forEach(function (val, key) {
+        if (!key.startsWith('_') && String(val).trim() !== '') {
+          lines.push(key + ': ' + String(val).trim());
+        }
+      });
+      const subject = encodeURIComponent('Grorock ' + type + ' — ' + (fd.get('Company Name') || fd.get('Full Name') || 'Website'));
+      const body = encodeURIComponent(lines.join('\n'));
+      return 'mailto:' + email + '?subject=' + subject + '&body=' + body;
+    }
+
+    document.querySelectorAll('.grorock-enquiry-form').forEach(function (form) {
+      const statusEl = form.querySelector('.js-form-status');
+      const mailtoBtn = form.querySelector('.js-mailto-fallback');
+
+      // Pre-fill product dropdown from URL ?product= query parameter if present
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const prod = params.get('product');
+        if (prod) {
+          const select = form.querySelector('select[name="Product Required"]');
+          if (select) {
+            Array.from(select.options).forEach(function (opt) {
+              if (opt.value.toLowerCase() === prod.toLowerCase()) {
+                opt.selected = true;
+              }
+            });
+          }
+        }
+      } catch (e) {}
+
+      if (mailtoBtn) {
+        mailtoBtn.addEventListener('click', function () {
+          window.location.href = buildMailto(form);
+        });
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn ? submitBtn.textContent : '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending enquiry...';
+        }
+        if (statusEl) {
+          statusEl.className = 'form-status js-form-status';
+          statusEl.textContent = '';
+        }
+
+        const ajaxUrl = form.dataset.ajaxAction;
+        const formData = new FormData(form);
+        const payload = {};
+        formData.forEach(function (v, k) {
+          payload[k] = v;
+        });
+
+        try {
+          const res = await fetch(ajaxUrl, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+            },
+            body: JSON.stringify(payload),
+          });
+          if (res.ok) {
+            if (statusEl) {
+              statusEl.className = 'form-status js-form-status is-visible form-status--success';
+              statusEl.innerHTML =
+                '<strong>Thank you!</strong> Your ' +
+                (form.dataset.enquiryType || 'enquiry') +
+                ' has been submitted to <strong>' +
+                (form.dataset.email || 'info.grorock@gmail.com') +
+                '</strong>. If you need an immediate copy in your mail client, click "Open Pre-Filled Email".';
+            }
+            form.reset();
+          } else {
+            throw new Error('HTTP ' + res.status);
+          }
+        } catch (err) {
+          // Graceful fallback to standard HTML form POST or mailto
+          if (statusEl) {
+            statusEl.className = 'form-status js-form-status is-visible form-status--error';
+            statusEl.innerHTML =
+              'Direct background submission could not complete in this browser session. Please click <strong>Open Pre-Filled Email</strong> below to send directly to <strong>info.grorock@gmail.com</strong>, or retry submitting.';
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+          }
+        }
+      });
+    });
+  })();
+</script>

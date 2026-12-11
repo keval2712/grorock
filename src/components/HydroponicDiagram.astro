@@ -1,0 +1,170 @@
+---
+export interface Props {
+  type: 'nft' | 'dwc' | 'drip' | 'dutch-bucket' | 'ebb-flow' | 'vertical' | 'slab-greenhouse' | 'nursery';
+  title: string;
+}
+
+const { type, title } = Astro.props;
+---
+
+<figure style="margin: 0; background: var(--off-white); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1rem;">
+  {type === 'nft' && (
+    <svg viewBox="0 0 560 260" width="100%" role="img" aria-label="Technical diagram of NFT channel with Rockwool cube, net pot, roots, nutrient film, and drainage">
+      <rect width="560" height="260" fill="#FAFCF8" rx="8" />
+      <!-- Sloped NFT Channel -->
+      <polygon points="40,150 520,170 520,215 40,195" fill="#FFFFFF" stroke="#14532D" stroke-width="2.5" />
+      <!-- Nutrient Solution Film -->
+      <polygon points="44,183 516,203 516,213 44,193" fill="#BAE6FD" stroke="#0284C7" stroke-width="1" />
+      <!-- Net Pot & Rockwool Cube -->
+      <polygon points="225,118 285,118 276,162 234,162" fill="#E5E7EB" stroke="#374151" stroke-width="2" />
+      <rect x="234" y="102" width="42" height="40" rx="2" fill="#B5A664" stroke="#786C3B" stroke-width="1.5" />
+      <!-- Plant Stem & Leaves -->
+      <line x1="255" y1="102" x2="255" y2="54" stroke="#14532D" stroke-width="3" />
+      <ellipse cx="235" cy="58" rx="22" ry="11" transform="rotate(-18 235 58)" fill="#65A30D" />
+      <ellipse cx="275" cy="56" rx="22" ry="11" transform="rotate(18 275 56)" fill="#65A30D" />
+      <ellipse cx="255" cy="40" rx="14" ry="16" fill="#14532D" />
+      <!-- Roots extending into film -->
+      <path d="M244,162 C240,178 248,186 270,194 M255,162 C255,180 265,188 295,196 M266,162 C270,175 280,185 320,198" fill="none" stroke="#FEF9C3" stroke-width="2.2" />
+      <path d="M244,162 C240,178 248,186 270,194 M255,162 C255,180 265,188 295,196 M266,162 C270,175 280,185 320,198" fill="none" stroke="#9CA3AF" stroke-width="0.9" stroke-dasharray="2 2" />
+      <!-- Flow Arrows -->
+      <path d="M60,172 L130,175" stroke="#0284C7" stroke-width="2" marker-end="url(#arrowBlue)" />
+      <path d="M445,213 L495,235" stroke="#0284C7" stroke-width="2" />
+      <!-- Labels -->
+      <text x="305" y="114" font-size="11.5" font-weight="600" fill="#064E3B">Rockwool Starter Cube</text>
+      <text x="305" y="138" font-size="11" fill="#4B5563">Net Pot in Channel Lid</text>
+      <text x="52" y="138" font-size="11.5" font-weight="600" fill="#14532D">Hydroponic NFT Channel</text>
+      <text x="52" y="218" font-size="11" fill="#0369A1">Thin Nutrient Film Flow →</text>
+      <text x="325" y="192" font-size="11" font-weight="600" fill="#064E3B">Plant Roots</text>
+      <text x="415" y="248" font-size="11" fill="#0369A1">Return Drainage</text>
+    </svg>
+  )}
+
+  {(type === 'drip' || type === 'slab-greenhouse') && (
+    <svg viewBox="0 0 560 260" width="100%" role="img" aria-label="Technical diagram of Rockwool grow block on grow slab with drip irrigation line and drainage gutter">
+      <rect width="560" height="260" fill="#FAFCF8" rx="8" />
+      <!-- Gutter -->
+      <polyline points="45,195 55,222 505,222 515,195" fill="#F3F5F4" stroke="#14532D" stroke-width="2.5" />
+      <!-- White-wrapped Grow Slab -->
+      <rect x="75" y="160" width="410" height="54" rx="5" fill="#FFFFFF" stroke="#064E3B" stroke-width="2" />
+      <rect x="83" y="166" width="394" height="42" rx="3" fill="#C4B678" opacity="0.55" />
+      <!-- Drainage Slit -->
+      <line x1="478" y1="214" x2="494" y2="219" stroke="#0284C7" stroke-width="2.5" />
+      <!-- Two Grow Blocks -->
+      <rect x="135" y="104" width="76" height="56" rx="2" fill="#B5A664" stroke="#064E3B" stroke-width="2" />
+      <rect x="345" y="104" width="76" height="56" rx="2" fill="#B5A664" stroke="#064E3B" stroke-width="2" />
+      <!-- Roots inside slab -->
+      <path d="M160,160 C150,180 130,192 110,198 M175,160 C180,185 200,194 235,200 M370,160 C360,180 340,194 315,200 M385,160 C395,184 420,196 450,200" fill="none" stroke="#FFFFFF" stroke-width="2.2" />
+      <!-- Plants -->
+      <line x1="173" y1="104" x2="173" y2="38" stroke="#14532D" stroke-width="3" />
+      <ellipse cx="152" cy="58" rx="18" ry="8" transform="rotate(-20 152 58)" fill="#65A30D" />
+      <ellipse cx="194" cy="48" rx="18" ry="8" transform="rotate(18 194 48)" fill="#14532D" />
+      <line x1="383" y1="104" x2="383" y2="38" stroke="#14532D" stroke-width="3" />
+      <ellipse cx="362" cy="58" rx="18" ry="8" transform="rotate(-20 362 58)" fill="#65A30D" />
+      <ellipse cx="404" cy="48" rx="18" ry="8" transform="rotate(18 404 48)" fill="#14532D" />
+      <!-- Drip Irrigation Main & Stakes -->
+      <line x1="40" y1="74" x2="520" y2="74" stroke="#1F2937" stroke-width="3" />
+      <path d="M192,74 Q198,88 194,104" fill="none" stroke="#1F2937" stroke-width="2" />
+      <rect x="191" y="96" width="6" height="16" fill="#1F2937" />
+      <path d="M402,74 Q408,88 404,104" fill="none" stroke="#1F2937" stroke-width="2" />
+      <rect x="401" y="96" width="6" height="16" fill="#1F2937" />
+      <!-- Labels -->
+      <text x="220" y="66" font-size="11.5" font-weight="600" fill="#1F2937">Drip Irrigation Lateral &amp; Stakes</text>
+      <text x="222" y="132" font-size="11.5" font-weight="600" fill="#064E3B">Rockwool Grow Block</text>
+      <text x="222" y="190" font-size="11.5" font-weight="600" fill="#064E3B">Wrapped Grow Slab + Roots</text>
+      <text x="395" y="242" font-size="11" font-weight="600" fill="#0369A1">Slit Drainage → Gutter</text>
+    </svg>
+  )}
+
+  {type === 'dwc' && (
+    <svg viewBox="0 0 560 260" width="100%" role="img" aria-label="Technical diagram of Deep Water Culture with floating raft, net pot, Rockwool starter cube, roots, and aerated nutrient solution">
+      <rect width="560" height="260" fill="#FAFCF8" rx="8" />
+      <!-- Tank -->
+      <rect x="55" y="115" width="450" height="118" rx="4" fill="#E0F2FE" stroke="#064E3B" stroke-width="2.5" />
+      <!-- Air Gap & Floating Raft -->
+      <rect x="60" y="98" width="440" height="20" fill="#FFFFFF" stroke="#14532D" stroke-width="2" />
+      <!-- Net Pots & Cubes -->
+      <polygon points="150,98 205,98 197,138 158,138" fill="#E5E7EB" stroke="#374151" stroke-width="2" />
+      <rect x="159" y="84" width="37" height="36" fill="#B5A664" stroke="#786C3B" stroke-width="1.5" />
+      <polygon points="350,98 405,98 397,138 358,138" fill="#E5E7EB" stroke="#374151" stroke-width="2" />
+      <rect x="359" y="84" width="37" height="36" fill="#B5A664" stroke="#786C3B" stroke-width="1.5" />
+      <!-- Plants -->
+      <ellipse cx="177" cy="60" rx="34" ry="18" fill="#65A30D" />
+      <ellipse cx="177" cy="54" rx="20" ry="14" fill="#14532D" />
+      <ellipse cx="377" cy="60" rx="34" ry="18" fill="#65A30D" />
+      <ellipse cx="377" cy="54" rx="20" ry="14" fill="#14532D" />
+      <!-- Roots -->
+      <path d="M168,138 Q160,175 172,205 M178,138 Q182,180 176,214 M186,138 Q195,175 188,202" fill="none" stroke="#FFFFFF" stroke-width="2.4" />
+      <path d="M368,138 Q360,175 372,205 M378,138 Q382,180 376,214 M386,138 Q395,175 388,202" fill="none" stroke="#FFFFFF" stroke-width="2.4" />
+      <!-- Air Stone -->
+      <rect x="255" y="212" width="50" height="14" rx="3" fill="#6B7280" />
+      <circle cx="268" cy="195" r="3" fill="#FFFFFF" />
+      <circle cx="282" cy="180" r="4" fill="#FFFFFF" />
+      <circle cx="292" cy="164" r="3" fill="#FFFFFF" />
+      <text x="215" y="84" font-size="11.5" font-weight="600" fill="#064E3B">Floating Raft + Rockwool Cube</text>
+      <text x="210" y="155" font-size="11" font-weight="600" fill="#0369A1">Aerated Nutrient Solution</text>
+      <text x="315" y="222" font-size="11" fill="#374151">Air Diffuser Stone</text>
+    </svg>
+  )}
+
+  {type === 'dutch-bucket' && (
+    <svg viewBox="0 0 560 260" width="100%" role="img" aria-label="Technical diagram of Dutch Bucket system with Rockwool grow block, drip stake, aggregate, and drainage pipe">
+      <rect width="560" height="260" fill="#FAFCF8" rx="8" />
+      <!-- Bucket -->
+      <polygon points="180,96 355,96 340,214 195,214" fill="#F3F5F4" stroke="#14532D" stroke-width="2.5" />
+      <!-- Nutrient Reserve -->
+      <polygon points="192,190 343,190 340,214 195,214" fill="#BAE6FD" />
+      <!-- Grow Block seated on top -->
+      <rect x="230" y="64" width="75" height="52" fill="#B5A664" stroke="#064E3B" stroke-width="2" />
+      <!-- Plant & Drip -->
+      <line x1="268" y1="64" x2="268" y2="20" stroke="#14532D" stroke-width="3" />
+      <ellipse cx="248" cy="34" rx="18" ry="8" transform="rotate(-15 248 34)" fill="#65A30D" />
+      <line x1="120" y1="48" x2="286" y2="48" stroke="#1F2937" stroke-width="2.5" />
+      <line x1="286" y1="48" x2="286" y2="68" stroke="#1F2937" stroke-width="2" />
+      <!-- Siphon & Drain Line -->
+      <path d="M322,204 L322,184 L380,184 L380,218" fill="none" stroke="#0369A1" stroke-width="3" />
+      <line x1="360" y1="222" x2="500" y2="222" stroke="#064E3B" stroke-width="5" />
+      <!-- Roots -->
+      <path d="M252,116 Q240,150 232,192 M268,116 Q268,155 268,195 M284,116 Q296,155 305,192" fill="none" stroke="#14532D" stroke-width="1.5" stroke-dasharray="3 2" />
+      <text x="315" y="88" font-size="11.5" font-weight="600" fill="#064E3B">Rockwool Grow Block (100–150 mm)</text>
+      <text x="72" y="42" font-size="11" font-weight="600" fill="#1F2937">Drip Line</text>
+      <text x="392" y="190" font-size="11" font-weight="600" fill="#0369A1">Siphon Overflow</text>
+      <text x="392" y="242" font-size="11" fill="#064E3B">Return Drain Pipe →</text>
+    </svg>
+  )}
+
+  {(type === 'ebb-flow' || type === 'vertical' || type === 'nursery') && (
+    <svg viewBox="0 0 560 260" width="100%" role="img" aria-label={`Technical diagram of ${title} with Rockwool starter cubes and controlled flood-drain irrigation`}>
+      <rect width="560" height="260" fill="#FAFCF8" rx="8" />
+      <!-- Bench Tray -->
+      <polyline points="60,118 60,158 500,158 500,118" fill="none" stroke="#14532D" stroke-width="3" />
+      <!-- Shallow Flood Water -->
+      <rect x="62" y="141" width="436" height="15" fill="#BAE6FD" />
+      <!-- Row of Starter Cubes / Blocks -->
+      <rect x="95" y="102" width="46" height="48" fill="#B5A664" stroke="#786C3B" stroke-width="1.5" />
+      <rect x="175" y="102" width="46" height="48" fill="#B5A664" stroke="#786C3B" stroke-width="1.5" />
+      <rect x="255" y="102" width="46" height="48" fill="#B5A664" stroke="#786C3B" stroke-width="1.5" />
+      <rect x="335" y="102" width="46" height="48" fill="#B5A664" stroke="#786C3B" stroke-width="1.5" />
+      <rect x="415" y="102" width="46" height="48" fill="#B5A664" stroke="#786C3B" stroke-width="1.5" />
+      <!-- Seedlings -->
+      {[118, 198, 278, 358, 438].map((cx) => (
+        <g>
+          <line x1={cx} y1="102" x2={cx} y2="74" stroke="#14532D" stroke-width="2.5" />
+          <ellipse cx={cx - 12} cy="74" rx="12" ry="6" transform={`rotate(-18 ${cx - 12} 74)`} fill="#65A30D" />
+          <ellipse cx={cx + 12} cy="74" rx="12" ry="6" transform={`rotate(18 ${cx + 12} 74)`} fill="#65A30D" />
+        </g>
+      ))}
+      <!-- Reservoir & Pump -->
+      <rect x="170" y="192" width="220" height="52" rx="4" fill="#E0F2FE" stroke="#064E3B" stroke-width="2" />
+      <line x1="230" y1="158" x2="230" y2="192" stroke="#0369A1" stroke-width="3" />
+      <line x1="330" y1="158" x2="330" y2="192" stroke="#0284C7" stroke-width="2" stroke-dasharray="4 3" />
+      <text x="65" y="45" font-size="12" font-weight="700" fill="#064E3B">{title} — Controlled Hydration &amp; Drainage</text>
+      <text x="72" y="182" font-size="11" fill="#0369A1">↑ Flood Pump Supply</text>
+      <text x="342" y="182" font-size="11" fill="#0369A1">↓ Gravity Drain Back</text>
+      <text x="214" y="223" font-size="11.5" font-weight="600" fill="#064E3B">Nutrient Reservoir</text>
+    </svg>
+  )}
+
+  <figcaption style="font-size: 0.84rem; color: var(--grey-text); margin-top: 0.55rem; text-align: center;">
+    Schematic illustration: {title} showing Rockwool placement, root-zone aeration, nutrient delivery, and drainage.
+  </figcaption>
+</figure>

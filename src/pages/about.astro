@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config/site';
+
+const targetMarkets = [
+  'India',
+  'Netherlands',
+  'Germany',
+  'Spain',
+  'Poland',
+  'United Kingdom',
+  'United States',
+  'Canada',
+  'Australia',
+  'Japan',
+  'UAE',
+  'Saudi Arabia',
+];
+
+const targetBuyers = [
+  'Hydroponic Growers',
+  'Commercial Greenhouses',
+  'Plant Nurseries',
+  'Seed Companies',
+  'Propagation Companies',
+  'Vegetable Producers',
+  'Floriculture Companies',
+  'Agricultural Distributors',
+  'Wholesale Suppliers',
+  'Importers',
+  'Greenhouse Project Companies',
+  'Hydroponic Equipment Dealers',
+];
+---
+
+<BaseLayout
+  title="About Grorock | India-Based Horticultural Rockwool Brand"
+  description="Learn about Grorock, an India-based horticultural Rockwool growing-media brand focused on starter plugs, cubes, grow blocks, grow slabs, and custom B2B solutions."
+  canonicalPath="/about/"
+>
+  <section class="page-banner">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About Grorock' }]} />
+      <span class="eyebrow">Company Profile</span>
+      <h1>About Grorock</h1>
+      <p class="lead">
+        An India-based horticultural Rockwool growing-media brand focused on clean, dependable substrates for commercial greenhouses, nurseries, and hydroponic cultivation.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid-2" style="align-items: start; gap: 2.5rem;">
+      <div>
+        <h2>Our Purpose &amp; Role</h2>
+        <p>
+          Grorock is an India-based horticultural growing-media brand focused on Rockwool solutions for modern soilless cultivation.
+        </p>
+        <p>
+          Our product range is intended to support seed germination, plant propagation, hydroponic cultivation and commercial greenhouse applications.
+        </p>
+        <p>
+          We aim to serve growers, nurseries, agricultural distributors and international businesses with suitable horticultural Rockwool formats and customer-focused supply solutions.
+        </p>
+
+        <div class="notice-box" style="margin-top: 1.5rem;">
+          <strong>Business Positioning:</strong> Grorock operates as a processor, converter, and supplier of horticultural-grade Rockwool formats—focusing on sizing, custom cutting, planting-hole punching, protective packaging, and B2B supply coordination across India and international markets.
+        </div>
+
+        <h3 style="margin-top: 2rem;">Core Activities</h3>
+        <ul>
+          <li>Horticultural-grade Rockwool starter plugs, starter cubes, grow blocks, and grow slabs</li>
+          <li>Custom cutting, sizing, and planting-hole punching (evaluated per specification)</li>
+          <li>Protective packaging and wholesale pallet/carton coordination</li>
+          <li>Technical product guidance for commercial hydroponics and nurseries</li>
+          <li>B2B wholesale and international export quotation handling</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom: 1.5rem;">
+          <img
+            src="/images/products/rockwool-fibre-macro.webp"
+            alt="Close-up of horticultural-grade mineral stone wool fibres"
+            width="960"
+            height="720"
+          />
+        </div>
+
+        <div class="card" style="padding: 1.5rem; background: var(--off-white);">
+          <h3 style="margin-bottom: 0.75rem;">Official Contact</h3>
+          <p style="margin-bottom: 0.4rem;"><strong>Brand Name:</strong> {SITE.brandName}</p>
+          <p style="margin-bottom: 0.4rem;"><strong>Origin:</strong> {SITE.country}</p>
+          <p style="margin-bottom: 1rem;">
+            <strong>Business Email:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </p>
+          <div class="btn-group">
+            <a href="/request-a-quote/" class="btn btn--primary btn--sm">Request a Quote</a>
+            <a href="/contact/" class="btn btn--outline btn--sm">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B2B Buyers & International Outreach -->
+  <section class="section section--alt">
+    <div class="container grid grid-2" style="gap: 2rem;">
+      <div class="card" style="padding: 1.75rem;">
+        <h3>Global B2B Buyer Segments</h3>
+        <p style="font-size: 0.94rem;">Grorock’s product formats and B2B quotation workflows are designed for:</p>
+        <ul style="columns: 2; column-gap: 1.25rem; font-size: 0.92rem; margin-bottom: 0;">
+          {targetBuyers.map((b) => <li>{b}</li>)}
+        </ul>
+      </div>
+
+      <div class="card" style="padding: 1.75rem;">
+        <h3>Priority Markets for B2B Outreach</h3>
+        <p style="font-size: 0.94rem;">
+          Rooted in India, Grorock welcomes commercial and export supply enquiries across major greenhouse and controlled-environment agriculture markets:
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem;">
+          {targetMarkets.map((m) => <span class="badge">{m}</span>)}
+        </div>
+        <p style="font-size: 0.85rem; margin-bottom: 0;">
+          Export terms, MOQs, carton dimensions, and shipping schedules are quoted per destination enquiry via{' '}
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

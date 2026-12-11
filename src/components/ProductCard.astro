@@ -1,0 +1,43 @@
+---
+import type { Product } from '../data/products';
+
+export interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+---
+
+<article class="card">
+  <a href={`/products/${product.slug}/`} class="card__media" aria-label={product.name}>
+    <img
+      src={product.heroImage}
+      alt={product.heroAlt}
+      width="960"
+      height="720"
+      loading="lazy"
+    />
+  </a>
+  <div class="card__body">
+    <span class="badge" style="align-self: flex-start; margin-bottom: 0.65rem;">
+      {product.shortName}
+    </span>
+    <h3 style="margin-bottom: 0.5rem;">
+      <a href={`/products/${product.slug}/`} style="color: inherit;">{product.name}</a>
+    </h3>
+    <p style="font-size: 0.94rem; margin-bottom: 0.85rem;">{product.shortDescription}</p>
+    <div style="font-size: 0.85rem; color: var(--grey-text); margin-bottom: 1rem;">
+      <strong style="color: var(--ink-heading);">Main applications:</strong>{' '}
+      {product.applications.slice(0, 3).join(' • ')}
+    </div>
+    <div class="card__footer btn-group">
+      <a href={`/products/${product.slug}/`} class="btn btn--primary btn--sm">View Product</a>
+      <a
+        href={`/request-a-quote/?product=${encodeURIComponent(product.name)}`}
+        class="btn btn--outline btn--sm"
+      >
+        Request Quote
+      </a>
+    </div>
+  </div>
+</article>

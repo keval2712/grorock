@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { FAQS } from '../data/faqs';
+import { SITE } from '../config/site';
+
+const categories = Array.from(new Set(FAQS.map((f) => f.category)));
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="Frequently Asked Questions (FAQs) | Grorock Horticultural Rockwool"
+  description="Clear answers on horticultural Rockwool vs construction wool, sizing, conditioning, hydroponic system compatibility, PPE safety, and B2B ordering from Grorock."
+  canonicalPath="/faqs/"
+  jsonLd={faqLd}
+>
+  <section class="page-banner">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'FAQs' }]} />
+      <span class="eyebrow">Support &amp; Technical Answers</span>
+      <h1>Frequently Asked Questions</h1>
+      <p class="lead">
+        Factual answers about Grorock horticultural Rockwool growing media, product formats, crop suitability, safe handling, and international B2B supply.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width: 900px;">
+      {categories.map((cat) => (
+        <div style="margin-bottom: 2.5rem;">
+          <h2 style="font-size: 1.4rem; margin-bottom: 1rem;">{cat}</h2>
+          {FAQS.filter((f) => f.category === cat).map((item) => (
+            <details class="faq-item">
+              <summary>{item.question}</summary>
+              <div class="faq-item__body">
+                <p style="margin-bottom: 0;">{item.answer}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      ))}
+
+      <div class="card" style="padding: 1.75rem; background: var(--off-white); margin-top: 2rem;">
+        <h3>Still Have a Question?</h3>
+        <p>
+          Email our team directly at <a href={`mailto:${SITE.email}`} style="font-weight: 600;">{SITE.email}</a> or send a product, sample, or quotation request online.
+        </p>
+        <div class="btn-group">
+          <a href="/contact/" class="btn btn--primary btn--sm">Contact Us</a>
+          <a href="/request-a-quote/" class="btn btn--outline btn--sm">Request a Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

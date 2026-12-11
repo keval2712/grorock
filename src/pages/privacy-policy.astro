@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Privacy Policy | Grorock Horticultural Rockwool"
+  description="Privacy Policy for the Grorock website explaining how B2B enquiry details sent via forms or email are handled."
+  canonicalPath="/privacy-policy/"
+>
+  <section class="page-banner">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]} />
+      <h1>Privacy Policy</h1>
+      <p class="lead">Information Handling &amp; Enquiry Privacy Standards for Grorock</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>1. Overview</h2>
+      <p>
+        {SITE.brandName} operates this informational and B2B enquiry website for horticultural Rockwool growing media. We respect your privacy and collect only the information you voluntarily submit when requesting a quote, sample, or product information.
+      </p>
+
+      <h2>2. Information You Provide</h2>
+      <p>
+        When you submit an enquiry form or email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, you provide business contact and order details such as your name, company name, email address, phone number, city/country, product requirements, and message.
+      </p>
+
+      <h2>3. How Information Is Used</h2>
+      <p>
+        Submitted enquiry data is used solely to respond to your quotation, sample, or technical support request, prepare commercial correspondence, and improve product documentation. Grorock does not sell or rent contact information to third-party data brokers.
+      </p>
+
+      <h2>4. Static Form Processing &amp; Analytics</h2>
+      <p>
+        Form submissions on this static website may be transmitted via a static-compatible form forwarding service directly to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. If analytics tools (such as Google Analytics) are enabled by the site owner, standard anonymized usage metrics may be collected in accordance with applicable laws.
+      </p>
+
+      <h2>5. Contact &amp; Data Requests</h2>
+      <p>
+        To update or request deletion of enquiry correspondence you previously sent, please email{' '}
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Request a Quote | Wholesale & International B2B Enquiries | Grorock"
+  description="Submit a B2B or international export quotation request for Grorock horticultural Rockwool starter plugs, cubes, grow blocks, grow slabs, and custom cutting."
+  canonicalPath="/request-a-quote/"
+>
+  <section class="page-banner">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Request a Quote' }]} />
+      <span class="eyebrow">India &amp; Worldwide B2B</span>
+      <h1>Request a Quote</h1>
+      <p class="lead">
+        Complete the quotation form below with your product format, required dimensions, crop application, volume, and destination country.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid-2" style="gap: 2.5rem; align-items: start;">
+      <div style="grid-column: span 1;">
+        <EnquiryForm
+          formId="quote-request-form"
+          enquiryType="Request a Quote"
+          heading="B2B & International Quotation Form"
+          subheading="All fields help us verify SKU availability, custom cutting feasibility, MOQ, packaging, and shipping estimates accurately."
+        />
+      </div>
+
+      <div>
+        <div class="card" style="padding: 1.75rem; background: var(--off-white); margin-bottom: 1.5rem;">
+          <h3>What Happens After You Enquire</h3>
+          <ol style="font-size: 0.94rem; margin-bottom: 1rem;">
+            <li>We review your requested product format, dimensions, and crop requirements.</li>
+            <li>We confirm active SKU specifications, MOQ, packaging options, and estimated dispatch lead times from India.</li>
+            <li>For international enquiries, we align shipping terms and destination port documentation details.</li>
+          </ol>
+          <p style="font-size: 0.9rem; margin-bottom: 0;">
+            Prefer direct email? Write to{' '}
+            <a href={`mailto:${SITE.email}`} style="font-weight: 600;">{SITE.email}</a>.
+          </p>
+        </div>
+
+        <div class="card" style="padding: 1.75rem;">
+          <h3>Documentation &amp; Downloads</h3>
+          <p style="font-size: 0.93rem;">
+            Review our product formats and technical specification framework before finalizing your RFQ:
+          </p>
+          <div class="btn-group">
+            <a href={SITE.cataloguePdfUrl} class="btn btn--outline btn--sm" download>Download PDF Catalogue</a>
+            <a href="/technical-specifications/" class="btn btn--ghost btn--sm">Technical Specs</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

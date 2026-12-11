@@ -1,0 +1,17 @@
+{
+  "name": "grorock-website",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Official static website for Grorock - Horticultural Rockwool Growing Media (India & International)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/compiler-binding-wasm32-wasi": "^0.6.0",
+    "@astrojs/sitemap": "latest",
+    "astro": "latest"
+  }
+}

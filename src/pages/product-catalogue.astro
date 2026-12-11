@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config/site';
+
+const cataloguePages = [
+  'Page 1 — Grorock Cover Page',
+  'Page 2 — About Grorock',
+  'Page 3 — Introduction to Horticultural Rockwool',
+  'Page 4 — Starter Plugs (Product A)',
+  'Page 5 — Starter Cubes (Product B)',
+  'Page 6 — Grow Blocks (Product C)',
+  'Page 7 — Grow Slabs (Product D)',
+  'Page 8 — Crop Applications Directory',
+  'Page 9 — Hydroponic Systems Compatibility',
+  'Page 10 — How to Use Rockwool & PPE Safety',
+  'Page 11 — Technical Specifications Framework',
+  'Page 12 — Custom Processing & Packaging',
+  'Page 13 — Contact & Global B2B Enquiries',
+];
+---
+
+<BaseLayout
+  title="Download Product Catalogue (13-Page A4 PDF) | Grorock Horticultural Rockwool"
+  description="Download the official 13-page A4 Grorock Product Catalogue PDF and Technical Data Sheet covering starter plugs, cubes, grow blocks, grow slabs, and crop applications."
+  canonicalPath="/product-catalogue/"
+>
+  <section class="page-banner">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Product Catalogue' }]} />
+      <span class="eyebrow">B2B Documentation</span>
+      <h1>Grorock Product Catalogue (PDF)</h1>
+      <p class="lead">
+        Download our complete 13-page A4 digital product catalogue for commercial greenhouses, plant nurseries, distributors, and international agricultural buyers.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid-2" style="gap: 2.5rem; align-items: start;">
+      <div class="card" style="padding: 2rem; background: var(--off-white);">
+        <img
+          src="/images/brand/grorock-logo-main.webp"
+          alt="Grorock Horticultural Rockwool"
+          width="701"
+          height="308"
+          style="max-width: 240px; height: auto; margin-bottom: 1.25rem;"
+        />
+        <h2>13-Page A4 Product Catalogue</h2>
+        <p>
+          Designed in clean A4 print-and-share format featuring Grorock product formats, crop tables, hydroponic system compatibility, usage steps, and B2B ordering guidance.
+        </p>
+        <div class="btn-group" style="margin-top: 1.25rem;">
+          <a href={SITE.cataloguePdfUrl} class="btn btn--primary" download>
+            Download Full PDF Catalogue
+          </a>
+          <a href={SITE.tdsPdfUrl} class="btn btn--outline" download>
+            Download Technical Data Sheet (PDF)
+          </a>
+        </div>
+        <p style="font-size: 0.86rem; margin-top: 1rem; margin-bottom: 0;">
+          Need custom specifications or bulk pricing? Email{' '}
+          <a href={`mailto:${SITE.email}`} style="font-weight: 600;">{SITE.email}</a> or submit a{' '}
+          <a href="/request-a-quote/">Request a Quote</a>.
+        </p>
+      </div>
+
+      <div>
+        <h2>What Is Inside the Catalogue</h2>
+        <ol style="font-size: 0.96rem; line-height: 1.75;">
+          {cataloguePages.map((p) => (
+            <li>{p}</li>
+          ))}
+        </ol>
+        <div class="notice-box" style="margin-top: 1.5rem;">
+          <strong>Batch Specifications:</strong> Contact{' '}
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a> to receive batch-specific Technical Data Sheets, carton counts, and export pallet configurations for your selected SKUs.
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

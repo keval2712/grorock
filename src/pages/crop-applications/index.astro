@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CropCard from '../../components/CropCard.astro';
+import { CROPS, CROP_SECTIONS } from '../../data/crops';
+
+const categories = ['All', ...CROP_SECTIONS];
+---
+
+<BaseLayout
+  title="Crop Applications Directory | Horticultural Rockwool for Vegetables, Herbs & Flowers | Grorock"
+  description="Explore suitable horticultural Rockwool formats, hydroponic systems, irrigation guidance, and technical limitations across 30+ greenhouse, hydroponic, and nursery crops."
+  canonicalPath="/crop-applications/"
+>
+  <section class="page-banner">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Crop Applications' }]} />
+      <span class="eyebrow">Crop Directory</span>
+      <h1>Crop Applications for Horticultural Rockwool</h1>
+      <p class="lead">
+        Detailed crop-by-crop guidance explaining suitable Rockwool formats (plug, cube, block, or slab), compatible hydroponic systems, irrigation needs, technical limitations, and application classification.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="notice-box">
+        <strong>Agronomic Accuracy Note:</strong> Not every crop uses every Rockwool product. Leafy greens and culinary herbs typically require only compact starter plugs or starter cubes, whereas fruiting greenhouse vegetables and cut-flower roses use multi-stage blocks and drip-irrigated slabs. Each crop below is classified honestly as <em>Established Commercial Uses</em>, <em>Research-Supported Uses</em>, or <em>Experimental / Small-Trial Uses</em>.
+      </div>
+
+      <div class="filter-pills" role="group" aria-label="Filter crops by category">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            class={`filter-pill ${idx === 0 ? 'is-active' : ''}`}
+            data-filter={cat}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      {CROP_SECTIONS.map((sec) => {
+        const items = CROPS.filter((c) => c.parentSection === sec);
+        return (
+          <div class="crop-section-block" data-section={sec} style="margin-bottom: 3.5rem;">
+            <h2 style="padding-bottom: 0.5rem; border-bottom: 2px solid var(--green-light); margin-bottom: 1.5rem;">
+              {sec}
+            </h2>
+            <div class="grid grid-3">
+              {items.map((crop) => (
+                <CropCard crop={crop} />
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const pills = document.querySelectorAll('.filter-pill');
+      const blocks = document.querySelectorAll('.crop-section-block');
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          const target = pill.dataset.filter;
+          pills.forEach(function (p) { p.classList.remove('is-active'); });
+          pill.classList.add('is-active');
+          blocks.forEach(function (b) {
+            if (target === 'All' || b.dataset.section === target) {
+              b.style.display = 'block';
+            } else {
+              b.style.display = 'none';
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

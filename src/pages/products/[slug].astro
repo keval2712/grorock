@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import EnquiryForm from '../../components/EnquiryForm.astro';
+import { PRODUCTS, type Product } from '../../data/products';
+import { SITE } from '../../config/site';
+
+export function getStaticPaths() {
+  return PRODUCTS.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+export interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const otherProducts = PRODUCTS.filter((p) => p.slug !== product.slug);
+
+const productJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: `${SITE.brandName} ${product.name}`,
+  description: product.shortDescription,
+  image: new URL(product.heroImage, SITE.url).toString(),
+  brand: {
+    '@type': 'Brand',
+    name: SITE.brandName,
+  },
+  category: 'Horticultural Rockwool Growing Media',
+  material: 'Horticultural-grade mineral stone wool',
+};
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE.url}/products/` },
+    { '@type': 'ListItem', position: 3, name: product.name, item: `${SITE.url}/products/${product.slug}/` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${product.name} | Grorock Horticultural Rockwool`}
+  description={product.shortDescription}
+  canonicalPath={`/products/${product.slug}/`}
+  ogImage={product.heroImage}
+  ogType="product"
+  jsonLd={[productJsonLd, breadcrumbLd]}
+>
+  <section class="page-banner">
+    <div class="container">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: '/' },
+          { label: 'Products', href: '/products/' },
+          { label: product.name },
+        ]}
+      />
+      <span class="eyebrow">{product.categoryLabel}</span>
+      <h1>{product.name}</h1>
+      <p class="lead">{product.shortDescription}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2" style="gap: 2.5rem; align-items: start;">
+        <div>
+          <figure style="margin: 0 0 1.25rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; background: var(--off-white);">
+            <img
+              src={product.heroImage}
+              alt={product.heroAlt}
+              width="960"
+              height="720"
+            />
+            <figcaption style="padding: 0.75rem 1rem; font-size: 0.875rem; color: var(--grey-text); border-top: 1px solid var(--border-subtle);">
+              {product.heroCaption}
+            </figcaption>
+          </figure>
+
+          <div class="grid grid-3" style="gap: 0.75rem;">
+            {product.gallery.map((g) => (
+              <figure style="margin: 0; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); overflow: hidden;">
+                <img src={g.src} alt={g.alt} width="960" height="720" loading="lazy" />
+                <figcaption style="padding: 0.45rem 0.6rem; font-size: 0.78rem; color: var(--grey-text);">
+                  {g.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h2>Product Overview</h2>
+          <p>{product.fullDescription}</p>
+
+          <h3>Key Applications</h3>
+          <ul>
+            {product.applications.map((app) => <li>{app}</li>)}
+          </ul>
+
+          <h3>Visual &amp; Structural Highlights</h3>
+          <ul>
+            {product.visualHighlights.map((h) => <li>{h}</li>)}
+          </ul>
+
+          <div class="btn-group" style="margin-top: 1.5rem;">
+            <a
+              href={`/request-a-quote/?product=${encodeURIComponent(product.name)}`}
+              class="btn btn--primary"
+            >
+              Request Quote for {product.shortName}
+            </a>
+            <a href={SITE.cataloguePdfUrl} class="btn btn--outline" download>
+              Download PDF Catalogue
+            </a>
+            <a href="/technical-specifications/" class="btn btn--ghost">
+              Full Spec Sheet
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider-line" />
+
+      <!-- Format & Sizing Overview -->
+      <h2>Dimensions &amp; Format Categories</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension / Format</th>
+              <th>Typical Horticultural Use</th>
+              <th>Availability</th>
+            </tr>
+          </thead>
+          <tbody>
+            {product.suggestedSizes.map((s) => (
+              <tr>
+                <td><strong>{s.size}</strong></td>
+                <td>{s.typicalUse}</td>
+                <td><span class="badge">{s.status}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Product Technical Specifications -->
+      <h2>Technical Specification Summary</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Specification Parameter</th>
+              <th>Details / Documentation</th>
+            </tr>
+          </thead>
+          <tbody>
+            {product.specs.map((row) => (
+              <tr>
+                <td><strong>{row.parameter}</strong></td>
+                <td>
+                  {row.status === 'on-request' && <span class="badge" style="margin-right: 0.5rem;">TDS on Request</span>}
+                  {row.status === 'standard' && <span class="badge badge--commercial" style="margin-right: 0.5rem;">Standard</span>}
+                  {row.value}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {product.isCustom && (
+        <div style="margin-top: 2.5rem;">
+          <EnquiryForm
+            formId="custom-rockwool-enquiry-form"
+            enquiryType="Custom Product Enquiry"
+            heading="Custom Product Enquiry Form"
+            subheading="Submit custom cube, block, sheet, planting-hole, or private-label packaging requirements. All requests are reviewed for technical feasibility and MOQ."
+            defaultProduct="Custom Rockwool Products"
+          />
+        </div>
+      )}
+
+      <hr class="divider-line" />
+
+      <h2>Explore Other Grorock Formats</h2>
+      <div class="grid grid-4">
+        {otherProducts.map((p) => (
+          <div class="card" style="padding: 1.2rem;">
+            <span class="badge" style="align-self: flex-start; margin-bottom: 0.5rem;">{p.shortName}</span>
+            <h3 style="font-size: 1.05rem;">{p.name}</h3>
+            <p style="font-size: 0.88rem;">{p.shortDescription}</p>
+            <a href={`/products/${p.slug}/`} class="btn btn--ghost btn--sm" style="margin-top: auto;">
+              View Details →
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

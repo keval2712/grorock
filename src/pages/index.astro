@@ -1,0 +1,338 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CropCard from '../components/CropCard.astro';
+import { SITE } from '../config/site';
+import { CROPS } from '../data/crops';
+import { ARTICLES } from '../data/articles';
+
+const homeCategories = [
+  {
+    name: 'Rockwool Starter Plugs & Cubes',
+    image: '/images/products/product-starter-cubes.webp',
+    alt: 'Horticultural Rockwool starter cubes and plugs with uniform planting holes and sprouting seedlings',
+    description:
+      'Small horticultural Rockwool formats for seed sowing, vegetative cutting propagation, and nursery seedling establishment.',
+    applications: 'Seed germination, nursery trays, leafy greens, herbs, NFT & DWC propagation',
+    viewHref: '/products/rockwool-starter-cubes/',
+    secondaryHref: '/products/rockwool-starter-plugs/',
+    secondaryLabel: 'Starter Plugs',
+    quoteName: 'Rockwool Starter Cubes',
+  },
+  {
+    name: 'Rockwool Grow Blocks',
+    image: '/images/products/product-grow-blocks.webp',
+    alt: 'Wrapped horticultural Rockwool grow blocks supporting young tomato plants',
+    description:
+      'Larger horticultural Rockwool blocks for transplanting starter plugs/cubes and developing sturdy greenhouse young plants.',
+    applications: 'Tomato, cucumber, capsicum, eggplant, Dutch buckets & nursery raising',
+    viewHref: '/products/rockwool-grow-blocks/',
+    quoteName: 'Rockwool Grow Blocks',
+  },
+  {
+    name: 'Rockwool Grow Slabs',
+    image: '/images/products/product-grow-slabs.webp',
+    alt: 'White-wrapped horticultural Rockwool grow slabs in elevated greenhouse drainage gutters',
+    description:
+      'Commercial horticultural Rockwool slabs engineered for soilless greenhouse rows and precision drip irrigation systems.',
+    applications: 'Greenhouse tomato, cucumber, capsicum, strawberry, melon & cut flowers',
+    viewHref: '/products/rockwool-grow-slabs/',
+    quoteName: 'Rockwool Grow Slabs',
+  },
+  {
+    name: 'Custom Rockwool Products',
+    image: '/images/products/product-custom-cutting.webp',
+    alt: 'Custom-cut horticultural Rockwool sheets, blocks, cubes, and pre-punched planting holes',
+    description:
+      'Custom cutting, sizing, planting-hole punching, and B2B bulk packaging configurations evaluated to buyer specification.',
+    applications: 'Custom cube/block dimensions, hole layouts, sheet cutting & OEM enquiries',
+    viewHref: '/products/custom-rockwool-products/',
+    quoteName: 'Custom Rockwool Products',
+  },
+];
+
+const whyChooseItems = [
+  {
+    title: 'Horticultural-Grade Rockwool',
+    detail: 'Formulated specifically for plant root zones—distinct from water-repellent construction insulation.',
+  },
+  {
+    title: 'Consistent Product Dimensions',
+    detail: 'Cleanly converted cubes, blocks, and slabs designed to seat reliably into trays, net pots, and gutters.',
+  },
+  {
+    title: 'Engineered Fibre Structure',
+    detail: 'Spun mineral stone wool matrix built to balance physical stem anchoring with uniform capillary wetting.',
+  },
+  {
+    title: 'Water Retention Characteristics',
+    detail: 'Holds nutrient solution steadily around developing roots while avoiding prolonged surface stagnation when drained.',
+  },
+  {
+    title: 'Air-Filled Porosity',
+    detail: 'Open fibrous pore spaces allow oxygen exchange in the root zone after gravitational drainage.',
+  },
+  {
+    title: 'Root-Zone Support',
+    detail: 'Inert mineral substrate free from native soil compaction, supporting clean fertigation control.',
+  },
+  {
+    title: 'Multiple Product Formats',
+    detail: 'Plug, starter cube, grow block, and grow slab categories spanning propagation through commercial harvest.',
+  },
+  {
+    title: 'Custom Cutting Options',
+    detail: 'Custom sizing and planting-hole punching evaluated subject to technical feasibility and MOQ.',
+  },
+  {
+    title: 'Bulk B2B Supply Capability',
+    detail: 'Carton and pallet supply configurations structured for commercial growers, nurseries, and distributors (confirmed per order).',
+  },
+];
+
+const featuredCrops = CROPS.filter((c) => c.featuredOnHome);
+const featuredArticles = ARTICLES.slice(0, 3);
+---
+
+<BaseLayout
+  title="Grorock | Horticultural Rockwool Growing Media for Modern Agriculture"
+  description="Grorock supplies horticultural-grade Rockwool starter plugs, starter cubes, grow blocks, grow slabs, and custom-cut growing media from India for hydroponics and commercial greenhouses worldwide."
+  canonicalPath="/"
+  ogImage="/images/products/hero-rockwool-seedlings.webp"
+>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div>
+        <span class="eyebrow">India-Based Horticultural Growing Media</span>
+        <h1>Horticultural Rockwool Growing Media for Modern Agriculture</h1>
+        <p class="hero__lead">
+          Professional growing-media solutions for seed germination, plant propagation, hydroponics and commercial greenhouse cultivation.
+        </p>
+        <div class="btn-group">
+          <a href="/products/" class="btn btn--primary">Explore Products</a>
+          <a href={SITE.cataloguePdfUrl} class="btn btn--outline" download>Download Product Catalogue</a>
+          <a href="/request-a-quote/" class="btn btn--accent">Request a Quote</a>
+        </div>
+
+        <div class="hero__meta">
+          <div class="hero__meta-item">
+            <strong>Product Formats</strong>
+            Plugs, Cubes, Blocks, Slabs &amp; Custom
+          </div>
+          <div class="hero__meta-item">
+            <strong>Supply Scope</strong>
+            India &amp; International B2B Enquiries
+          </div>
+          <div class="hero__meta-item">
+            <strong>Direct Email</strong>
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__media">
+        <img
+          src="/images/products/hero-rockwool-seedlings.webp"
+          alt="Horticultural Rockwool starter cubes arranged in greenhouse propagation trays with healthy young vegetable seedlings"
+          width="1280"
+          height="800"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Categories -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Product Range</span>
+        <h2>Horticultural Rockwool Product Categories</h2>
+        <p>
+          Explore Grorock’s core soilless growing-media formats engineered for controlled-environment agriculture, nurseries, and commercial hydroponic installations.
+        </p>
+      </div>
+
+      <div class="grid grid-2">
+        {homeCategories.map((cat) => (
+          <article class="card">
+            <a href={cat.viewHref} class="card__media">
+              <img src={cat.image} alt={cat.alt} width="960" height="720" loading="lazy" />
+            </a>
+            <div class="card__body">
+              <h3>
+                <a href={cat.viewHref} style="color: inherit;">{cat.name}</a>
+              </h3>
+              <p>{cat.description}</p>
+              <p style="font-size: 0.875rem; margin-bottom: 1.15rem;">
+                <strong style="color: var(--ink-heading);">Main applications:</strong> {cat.applications}
+              </p>
+              <div class="card__footer btn-group">
+                <a href={cat.viewHref} class="btn btn--primary btn--sm">View Product</a>
+                {cat.secondaryHref && (
+                  <a href={cat.secondaryHref} class="btn btn--ghost btn--sm">{cat.secondaryLabel}</a>
+                )}
+                <a href={`/request-a-quote/?product=${encodeURIComponent(cat.quoteName)}`} class="btn btn--outline btn--sm">
+                  Request Quote
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Grorock -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Verified Characteristics</span>
+        <h2>Why Choose Grorock?</h2>
+        <p>
+          Focused on transparent technical communication, consistent sizing, and practical B2B supply for commercial growers and agricultural distributors.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        {whyChooseItems.map((item) => (
+          <div class="card" style="padding: 1.35rem;">
+            <h3 style="font-size: 1.08rem; margin-bottom: 0.4rem;">{item.title}</h3>
+            <p style="margin-bottom: 0; font-size: 0.93rem;">{item.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Crop Applications -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; max-width: none; gap: 1rem;">
+        <div style="max-width: 680px;">
+          <span class="eyebrow">Crop Applications</span>
+          <h2>Horticultural Rockwool Across Greenhouse &amp; Hydroponic Crops</h2>
+          <p style="margin-bottom: 0;">
+            Different crops require specific Rockwool formats and irrigation strategies. Select a crop below to view format suitability, growing systems, and technical limitations.
+          </p>
+        </div>
+        <a href="/crop-applications/" class="btn btn--outline">View Full Crop Directory (30+ Crops)</a>
+      </div>
+
+      <div class="grid grid-4">
+        {featuredCrops.map((crop) => (
+          <CropCard crop={crop} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Hydroponic Systems & Technical Guidance Strip -->
+  <section class="section section--mint">
+    <div class="container grid grid-2" style="align-items: center;">
+      <div>
+        <span class="eyebrow">Technical Knowledge</span>
+        <h2>Right Format for Every Hydroponic System</h2>
+        <p>
+          From compact starter cubes in NFT channels and DWC rafts to wrapped grow blocks and slabs in drip-irrigated greenhouses, matching substrate geometry to system hydraulics prevents root-zone stress.
+        </p>
+        <div class="btn-group">
+          <a href="/hydroponic-systems/" class="btn btn--primary">Explore Hydroponic Systems</a>
+          <a href="/how-to-use-rockwool/" class="btn btn--outline">How to Use Rockwool</a>
+          <a href="/rockwool-vs-cocopeat/" class="btn btn--ghost">Rockwool vs Cocopeat</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="/images/systems/rockwool-roots-closeup.webp"
+          alt="White roots emerging from a horticultural Rockwool grow block onto a drip-irrigated slab"
+          width="960"
+          height="720"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- International Business Section -->
+  <section class="section">
+    <div class="container">
+      <div class="card" style="padding: 2.5rem; background: var(--off-white); border-color: var(--border-strong);">
+        <div class="grid grid-2" style="align-items: center;">
+          <div>
+            <span class="eyebrow">India &amp; Global B2B Supply</span>
+            <h2>Growing Together Across Global Markets</h2>
+            <p>
+              Grorock is an India-based horticultural Rockwool brand focused on growing-media solutions for modern agriculture, hydroponics, greenhouse production and plant propagation.
+            </p>
+            <p style="margin-bottom: 1.5rem;">
+              The company aims to serve customers in India and international markets—including commercial greenhouses, plant nurseries, seed companies, agricultural distributors, and hydroponic project builders.
+            </p>
+            <div class="btn-group">
+              <a href="/request-a-quote/" class="btn btn--primary">Request an International Quote</a>
+              <a href="/contact/" class="btn btn--outline">Contact Our Team</a>
+            </div>
+          </div>
+
+          <div style="background: var(--white); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem;">
+            <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem;">B2B Buyer Segments We Support</h3>
+            <ul style="columns: 2; column-gap: 1.25rem; font-size: 0.9rem; margin-bottom: 1rem;">
+              <li>Hydroponic Growers</li>
+              <li>Commercial Greenhouses</li>
+              <li>Plant Nurseries</li>
+              <li>Seed Companies</li>
+              <li>Propagation Companies</li>
+              <li>Vegetable Producers</li>
+              <li>Floriculture Companies</li>
+              <li>Agricultural Distributors</li>
+              <li>Wholesale Suppliers</li>
+              <li>Importers</li>
+              <li>Greenhouse Project Companies</li>
+              <li>Hydroponic Equipment Dealers</li>
+            </ul>
+            <p style="font-size: 0.85rem; margin-bottom: 0;">
+              Direct B2B Enquiries: <a href={`mailto:${SITE.email}`} style="font-weight: 600;">{SITE.email}</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Educational Resources Preview -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; max-width: none; gap: 1rem;">
+        <div style="max-width: 660px;">
+          <span class="eyebrow">Educational Resources</span>
+          <h2>Grower Guides &amp; Technical Articles</h2>
+          <p style="margin-bottom: 0;">
+            Original, factual guides on conditioning Rockwool, EC/pH steering, crop selection, and hydroponic system integration.
+          </p>
+        </div>
+        <a href="/resources/" class="btn btn--outline">Browse All 18 Articles</a>
+      </div>
+
+      <div class="grid grid-3">
+        {featuredArticles.map((art) => (
+          <article class="card">
+            <a href={`/resources/${art.slug}/`} class="card__media">
+              <img src={art.image} alt={art.imageAlt} width="960" height="720" loading="lazy" />
+            </a>
+            <div class="card__body">
+              <span class="badge" style="align-self: flex-start; margin-bottom: 0.6rem;">{art.category}</span>
+              <h3 style="font-size: 1.12rem;">
+                <a href={`/resources/${art.slug}/`} style="color: inherit;">{art.title}</a>
+              </h3>
+              <p style="font-size: 0.92rem;">{art.excerpt}</p>
+              <div class="card__footer">
+                <a href={`/resources/${art.slug}/`} class="btn btn--ghost btn--sm">Read Guide →</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

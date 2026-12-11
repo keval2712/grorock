@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Terms and Conditions | Grorock Horticultural Rockwool"
+  description="Website Terms and Conditions for Grorock horticultural Rockwool growing media information, specifications, and B2B enquiries."
+  canonicalPath="/terms-and-conditions/"
+>
+  <section class="page-banner">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Terms and Conditions' }]} />
+      <h1>Terms and Conditions</h1>
+      <p class="lead">Website Usage &amp; B2B Information Notice for Grorock</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>1. Informational Purpose</h2>
+      <p>
+        Content published on this website by {SITE.brandName} is provided for general product, agronomic, and B2B enquiry purposes. Website descriptions, standard format categories, and educational guides do not constitute a binding commercial offer.
+      </p>
+
+      <h2>2. Specifications &amp; Commercial Confirmations</h2>
+      <p>
+        Batch-specific laboratory parameters, dimensions, tolerances, packaging counts, MOQs, pricing, and delivery terms are confirmed exclusively in formal written quotations and official Technical Data Sheets issued by Grorock.
+      </p>
+
+      <h2>3. Agronomic &amp; Handling Responsibility</h2>
+      <p>
+        Horticultural Rockwool is an inert growing medium and not a fertilizer. Crop outcomes depend on grower irrigation management, nutrient solution formulation, water quality, climate control, and pest management. Users are responsible for following safe handling and PPE instructions.
+      </p>
+
+      <h2>4. Intellectual Property</h2>
+      <p>
+        All Grorock branding, logos, original text, diagrams, and documentation on this website remain the property of Grorock and may not be reproduced or redistributed for competing commercial use without prior written permission.
+      </p>
+
+      <h2>5. Contact</h2>
+      <p>
+        Questions regarding these terms may be directed to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

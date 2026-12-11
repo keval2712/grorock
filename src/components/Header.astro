@@ -1,0 +1,120 @@
+---
+import { PRIMARY_NAV, SITE } from '../config/site';
+
+export interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const isActive = (href: string) => {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+};
+---
+
+<header class="site-header">
+  <div class="header-topbar">
+    <div class="container header-topbar__inner">
+      <span>India-Based Horticultural Rockwool Growing Media • Serving India &amp; Global B2B Buyers</span>
+      <span>
+        Business Enquiries: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </span>
+    </div>
+  </div>
+
+  <div class="container header-main">
+    <a href="/" class="brand-link" aria-label="Grorock Home">
+      <img
+        src="/images/brand/grorock-logo-header.webp"
+        alt="Grorock Horticultural Rockwool logo"
+        width="273"
+        height="120"
+        decoding="async"
+      />
+    </a>
+
+    <nav class="nav-desktop" aria-label="Main navigation">
+      <ul class="nav-list">
+        {PRIMARY_NAV.map((item) => (
+          <li class="nav-item">
+            <a
+              href={item.href}
+              class={`nav-link ${isActive(item.href) ? 'is-active' : ''}`}
+              aria-haspopup={item.children ? 'true' : undefined}
+            >
+              {item.label}
+              {item.children && (
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              )}
+            </a>
+            {item.children && (
+              <div class="nav-dropdown" role="menu">
+                {item.children.map((sub) => (
+                  <a href={sub.href} role="menuitem">
+                    {sub.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header-cta">
+      <a href="/request-a-quote/" class="btn btn--primary btn--sm">Request a Quote</a>
+    </div>
+
+    <button
+      type="button"
+      class="mobile-toggle"
+      id="mobile-menu-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+      aria-label="Toggle navigation menu"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="mobile-drawer" id="mobile-nav-drawer" aria-hidden="true">
+    <nav aria-label="Mobile navigation">
+      {PRIMARY_NAV.map((item) => (
+        <div class="mobile-nav-group">
+          <a href={item.href} class="mobile-nav-link">{item.label}</a>
+          {item.children && (
+            <div class="mobile-sublinks">
+              {item.children.map((sub) => (
+                <a href={sub.href}>{sub.label}</a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+      <div style="padding-top: 1rem; display: flex; flex-direction: column; gap: 0.6rem;">
+        <a href="/request-a-quote/" class="btn btn--primary" style="width: 100%;">Request a Quote</a>
+        <a href="/product-catalogue/" class="btn btn--outline" style="width: 100%;">Download Product Catalogue</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    if (!toggle || !drawer) return;
+    toggle.addEventListener('click', function () {
+      const open = drawer.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+      drawer.setAttribute('aria-hidden', String(!open));
+    });
+  })();
+</script>

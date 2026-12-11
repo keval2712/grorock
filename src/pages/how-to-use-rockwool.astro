@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config/site';
+
+const steps = [
+  {
+    num: '01',
+    title: 'Select the Appropriate Horticultural Rockwool Grade & Format',
+    detail:
+      'Choose horticultural-grade Rockwool sized for your crop and stage: Starter Plugs or Starter Cubes (25–50 mm suggested) for seeds/cuttings, Grow Blocks (75–150 mm suggested) for nursery transplanting, or Grow Slabs for fruiting greenhouse rows. Never use construction insulation Rockwool.',
+  },
+  {
+    num: '02',
+    title: 'Check pH and EC Guidance Before Wetting',
+    detail:
+      'Review the supplier’s Technical Data Sheet for your specific batch. Fresh mineral stone wool has negligible buffering capacity and typically requires conditioning prior to sowing or root contact.',
+  },
+  {
+    num: '03',
+    title: 'Condition the Medium According to Supplier Guidance',
+    detail:
+      'Prepare clean conditioning water or dilute starter nutrient solution adjusted to the supplier-recommended pH. Submerge plugs, cubes, or blocks gently—or fill wrapped slabs through top planting openings—without squeezing or crushing the fibres. Allow excess gravitational water to drain freely.',
+  },
+  {
+    num: '04',
+    title: 'Sow Seeds or Stick Cuttings into the Planting Hole',
+    detail:
+      'Place one seed (or cluster for specific multi-stem herbs) into the centered dibble hole, or insert a clean vegetative cutting firmly so its stem base contacts moist fibres without bending.',
+  },
+  {
+    num: '05',
+    title: 'Maintain Appropriate Moisture & Environment',
+    detail:
+      'Keep propagation trays warm and evenly humid during germination using humidity domes or light misting. Avoid continuous saturation that starves germinating roots of oxygen.',
+  },
+  {
+    num: '06',
+    title: 'Monitor Seedling Development & Root Emergence',
+    detail:
+      'Once cotyledons open, provide appropriate light and gentle airflow. Begin feeding dilute balanced hydroponic nutrient solution as true leaves emerge and crisp white root tips appear at the cube base.',
+  },
+  {
+    num: '07',
+    title: 'Transplant into Larger Grow Blocks (Where Appropriate)',
+    detail:
+      'For fruiting vegetables (tomato, cucumber, capsicum, eggplant) and cut-flower roses, transfer the rooted starter plug/cube snugly into a pre-conditioned Grow Block cavity so roots branch into the larger block volume.',
+  },
+  {
+    num: '08',
+    title: 'Transfer to the Final Growing System',
+    detail:
+      'Move leafy-green starter cubes into NFT channels, DWC net pots, or vertical racks; or place rooted fruiting-crop Grow Blocks onto pre-saturated, drainage-slotted Grow Slabs or into Dutch buckets.',
+  },
+  {
+    num: '09',
+    title: 'Manage Nutrient Solution & Pulse Irrigation',
+    detail:
+      'Deliver complete macro- and micro-nutrients via drip emitters, flood cycles, or recirculating channels calibrated to crop growth stage, light intensity, and target EC/pH.',
+  },
+  {
+    num: '10',
+    title: 'Monitor Crop Growth, Leachate EC/pH & Drainage',
+    detail:
+      'Regularly compare incoming feed EC/pH against outgoing drainage solution from slabs or blocks. Ensure drainage slits remain open so roots maintain steady access to dissolved oxygen.',
+  },
+];
+---
+
+<BaseLayout
+  title="How to Use Horticultural Rockwool | Step-by-Step Guide & PPE Safety | Grorock"
+  description="Visual 10-step educational guide to preparing, conditioning, seeding, transplanting, and irrigating horticultural Rockwool safely in hydroponics and greenhouses."
+  canonicalPath="/how-to-use-rockwool/"
+>
+  <section class="page-banner">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'How to Use Rockwool' }]} />
+      <span class="eyebrow">Practical Grower Guide</span>
+      <h1>How to Use Horticultural Rockwool</h1>
+      <p class="lead">
+        A step-by-step operational guide from pre-planting conditioning and seed sowing through transplanting, fertigation, and safe handling.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <!-- Important Agronomic Rule -->
+      <div class="notice-box" style="margin-bottom: 2.5rem;">
+        <h2 style="font-size: 1.2rem; margin-bottom: 0.4rem;">Important: Rockwool Is Not a Fertilizer</h2>
+        <p style="margin-bottom: 0;">
+          Horticultural Rockwool is an <strong>inert mineral growing medium</strong> spun from stone wool. It contains no organic matter and supplies zero plant nutrients. Plants receive 100% of their essential macro- and micro-nutrients from the carefully balanced hydroponic nutrient solution supplied during irrigation.
+        </p>
+      </div>
+
+      <!-- 10 Steps Grid -->
+      <div class="grid grid-2" style="gap: 1.5rem;">
+        {steps.map((s) => (
+          <div class="card" style="padding: 1.5rem;">
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.65rem;">
+              <span
+                style="display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: var(--green-primary); color: var(--white); font-weight: 700; font-size: 0.9rem; flex-shrink: 0;"
+              >
+                {s.num}
+              </span>
+              <h2 style="font-size: 1.15rem; margin-bottom: 0;">{s.title}</h2>
+            </div>
+            <p style="margin-bottom: 0; font-size: 0.94rem;">{s.detail}</p>
+          </div>
+        ))}
+      </div>
+
+      <hr class="divider-line" />
+
+      <!-- Handling & PPE Section -->
+      <div class="card" style="padding: 2rem; background: var(--off-white); border-left: 4px solid var(--green-primary);">
+        <span class="eyebrow">Workplace Safety</span>
+        <h2>Handling &amp; Personal Protective Equipment (PPE) Instructions</h2>
+        <p>
+          Dry mineral wool fibres can cause temporary mechanical irritation to skin, eyes, or airways during unpacking, dry cutting, or drainage-slit trimming. Follow standard horticultural safety practices:
+        </p>
+        <div class="grid grid-2" style="gap: 1.25rem;">
+          <ul>
+            <li><strong>Protective Gloves &amp; Sleeves:</strong> Wear clean nitrile or light work gloves and long sleeves when unpacking dry cartons or cutting slabs.</li>
+            <li><strong>Eye Protection:</strong> Use safety glasses when trimming dry media or working overhead with dry sheets/slabs.</li>
+            <li><strong>Respiratory Mask:</strong> Wear a dust mask / disposable respirator (such as FFP2 or N95) during dry cutting, hole punching, or bulk sweeping.</li>
+          </ul>
+          <ul>
+            <li><strong>Wet Before Cutting Where Possible:</strong> Lightly dampening or handling pre-wetted blocks reduces airborne dust.</li>
+            <li><strong>Hygiene &amp; Cleanup:</strong> Avoid rubbing eyes during handling; wash hands and forearms with cool water after work and vacuum or damp-sweep dry offcuts rather than dry blowing with compressed air.</li>
+            <li><strong>Dry Covered Storage:</strong> Store unopened cartons off the floor in a dry, covered, UV-protected area until ready for conditioning.</li>
+          </ul>
+        </div>
+        <div class="btn-group" style="margin-top: 1rem;">
+          <a href="/technical-specifications/" class="btn btn--primary btn--sm">View Technical Specifications</a>
+          <a href="/resources/how-to-prepare-rockwool-before-planting/" class="btn btn--outline btn--sm">Read Conditioning Guide</a>
+          <a href={`mailto:${SITE.email}`} class="btn btn--ghost btn--sm">Ask Technical Questions ({SITE.email})</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

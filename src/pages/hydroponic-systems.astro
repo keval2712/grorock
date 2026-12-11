@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import HydroponicDiagram from '../components/HydroponicDiagram.astro';
+import { HYDROPONIC_SYSTEMS } from '../data/systems';
+---
+
+<BaseLayout
+  title="Hydroponic Systems & Rockwool Format Guide | NFT, DWC, Drip & Slabs | Grorock"
+  description="Detailed diagrams and format compatibility for horticultural Rockwool across NFT, DWC, Drip Irrigation, Dutch Bucket, Ebb & Flow, Vertical Farming, and Commercial Greenhouses."
+  canonicalPath="/hydroponic-systems/"
+>
+  <section class="page-banner">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Hydroponic Systems' }]} />
+      <span class="eyebrow">System Compatibility</span>
+      <h1>Rockwool Across Hydroponic Systems</h1>
+      <p class="lead">
+        Selecting the right Rockwool format depends on how water, oxygen, and roots interact inside your cultivation system. Not every format is suitable for every system.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <!-- Quick Compatibility Matrix -->
+      <h2>Format-to-System Compatibility Overview</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hydroponic System</th>
+              <th>Recommended Rockwool Format(s)</th>
+              <th>Formats to Avoid</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>NFT Channels</strong></td>
+              <td>Starter Plugs, Starter Cubes (25–36 mm suggested)</td>
+              <td>Large Grow Blocks &amp; Grow Slabs</td>
+            </tr>
+            <tr>
+              <td><strong>DWC (Deep Water Culture)</strong></td>
+              <td>Starter Plugs in net pots, Starter Cubes (25–50 mm suggested)</td>
+              <td>Grow Slabs &amp; oversized saturated blocks</td>
+            </tr>
+            <tr>
+              <td><strong>Drip Irrigation / Greenhouse Slabs</strong></td>
+              <td>Starter Plugs/Cubes → Grow Blocks (75–150 mm) → Grow Slabs</td>
+              <td>Bare plugs without block/slab support in high-light beds</td>
+            </tr>
+            <tr>
+              <td><strong>Dutch Bucket Systems</strong></td>
+              <td>Starter Plugs/Cubes → Grow Blocks (100–150 mm suggested)</td>
+              <td>Full 1000 mm Grow Slabs</td>
+            </tr>
+            <tr>
+              <td><strong>Ebb &amp; Flow (Flood &amp; Drain)</strong></td>
+              <td>Starter Plugs, Starter Cubes, Grow Blocks (75–100 mm)</td>
+              <td>Long-season wrapped Grow Slabs</td>
+            </tr>
+            <tr>
+              <td><strong>Vertical Farming</strong></td>
+              <td>Starter Plugs, Starter Cubes (25–36 mm), Custom Strips</td>
+              <td>Heavy 150 mm blocks &amp; full 1000 mm slabs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Detailed 8 Systems -->
+      <div style="display: flex; flex-direction: column; gap: 2.5rem; margin-top: 2.5rem;">
+        {HYDROPONIC_SYSTEMS.map((sys, idx) => (
+          <article id={sys.id} class="card" style="padding: 1.75rem;">
+            <div class="grid grid-2" style="gap: 2rem; align-items: center;">
+              <div>
+                <span class="badge" style="margin-bottom: 0.6rem;">System 0{idx + 1}</span>
+                <h2>{sys.name}</h2>
+                <p>{sys.summary}</p>
+                <p style="font-size: 0.94rem;">
+                  <strong style="color: var(--ink-heading);">Suitable Rockwool Formats:</strong>{' '}
+                  {sys.suitableFormats.join(' • ')}
+                </p>
+                <p style="font-size: 0.94rem;">
+                  <strong style="color: #92400e;">Unsuitable / Caution:</strong> {sys.unsuitableOrCaution}
+                </p>
+                <p style="font-size: 0.94rem;">
+                  <strong style="color: var(--ink-heading);">Root-Zone Dynamics:</strong> {sys.rootZoneDynamics}
+                </p>
+                <p style="font-size: 0.94rem;">
+                  <strong style="color: var(--ink-heading);">Irrigation Notes:</strong> {sys.irrigationNotes}
+                </p>
+                <p style="font-size: 0.9rem; margin-bottom: 0;">
+                  <strong style="color: var(--ink-heading);">Typical Crops:</strong> {sys.typicalCrops.join(', ')}
+                </p>
+              </div>
+
+              <div>
+                <HydroponicDiagram type={sys.diagramType} title={sys.shortName} />
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

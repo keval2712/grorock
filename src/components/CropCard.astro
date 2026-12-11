@@ -1,0 +1,43 @@
+---
+import type { CropProfile } from '../data/crops';
+
+export interface Props {
+  crop: CropProfile;
+}
+
+const { crop } = Astro.props;
+
+const badgeClass =
+  crop.classification === 'Established Commercial Uses'
+    ? 'badge--commercial'
+    : crop.classification === 'Research-Supported Uses'
+    ? 'badge--research'
+    : 'badge--trial';
+---
+
+<article class="card">
+  <a href={`/crop-applications/${crop.slug}/`} class="card__media" aria-label={`${crop.name} Rockwool application`}>
+    <img
+      src={crop.image}
+      alt={crop.imageAlt}
+      width="960"
+      height="720"
+      loading="lazy"
+    />
+  </a>
+  <div class="card__body">
+    <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem;">
+      <span class={`badge ${badgeClass}`}>{crop.classification}</span>
+    </div>
+    <h3 style="margin-bottom: 0.4rem;">
+      <a href={`/crop-applications/${crop.slug}/`} style="color: inherit;">{crop.name}</a>
+    </h3>
+    <p style="font-size: 0.92rem; margin-bottom: 0.65rem;">{crop.shortSummary}</p>
+    <p style="font-size: 0.83rem; color: var(--ink-heading); margin-bottom: 0.9rem;">
+      <strong>Format:</strong> {crop.suitableFormat}
+    </p>
+    <div class="card__footer">
+      <a href={`/crop-applications/${crop.slug}/`} class="btn btn--ghost btn--sm">View Crop Guide →</a>
+    </div>
+  </div>
+</article>

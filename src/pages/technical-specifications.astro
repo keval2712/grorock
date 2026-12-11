@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { PRODUCTS } from '../data/products';
+import { SITE } from '../config/site';
+
+const masterParameters = [
+  'Product Name',
+  'Product Code',
+  'Format',
+  'Dimensions',
+  'Dry Density (kg/m³)',
+  'Dry Weight',
+  'pH',
+  'Electrical Conductivity (EC)',
+  'Water Absorption',
+  'Water Retention',
+  'Air-Filled Porosity',
+  'Drainage',
+  'Fibre Structure',
+  'Binder / Additive Information',
+  'Wet Strength',
+  'Dimensional Stability',
+  'Compression & Recovery',
+  'Planting Hole Details',
+  'Packaging Quantity',
+  'Storage Information',
+];
+---
+
+<BaseLayout
+  title="Technical Specifications & Quality Data | Grorock Horticultural Rockwool"
+  description="Technical specification overview and downloadable Technical Data Sheet for Grorock Starter Plugs, Starter Cubes, Grow Blocks, Grow Slabs, and Custom Rockwool Products."
+  canonicalPath="/technical-specifications/"
+>
+  <section class="page-banner">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Technical Specifications' }]} />
+      <span class="eyebrow">Quality &amp; Technical Data</span>
+      <h1>Technical Specifications &amp; Data Sheets</h1>
+      <p class="lead">
+        Standardized 20-parameter technical documentation across every Grorock growing-media format. Batch-verified laboratory reports are supplied directly with commercial quotations.
+      </p>
+      <div class="btn-group" style="margin-top: 1.25rem;">
+        <a href={SITE.tdsPdfUrl} class="btn btn--primary btn--sm" download>Download Technical Data Sheet (PDF)</a>
+        <a href={SITE.cataloguePdfUrl} class="btn btn--outline btn--sm" download>Download 13-Page Product Catalogue (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="notice-box">
+        <strong>Batch-Verified Data Policy:</strong> To maintain strict technical accuracy across grades and custom sizes, Grorock provides batch-verified dry density (kg/m³), initial pH/EC, water retention, air-filled porosity, and packing counts on the official batch Technical Data Sheet issued upon enquiry via{' '}
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </div>
+
+      <!-- Master Parameter Framework -->
+      <h2>Standardized Specification Framework (20 Parameters)</h2>
+      <p>Every Grorock Technical Data Sheet covers the following 20 standardized horticultural Rockwool parameters:</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 2.5rem;">
+        {masterParameters.map((p) => <span class="badge">{p}</span>)}
+      </div>
+
+      <!-- Per-Product Tables -->
+      {PRODUCTS.map((product) => (
+        <div id={product.slug} style="margin-bottom: 3rem;">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.75rem;">
+            <div>
+              <span class="badge">{product.categoryLabel}</span>
+              <h2 style="margin-top: 0.35rem; margin-bottom: 0;">{product.name}</h2>
+            </div>
+            <a href={`/products/${product.slug}/`} class="btn btn--ghost btn--sm">View Product Page →</a>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 30%;">Parameter</th>
+                  <th style="width: 18%;">Documentation</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                {product.specs.map((row) => (
+                  <tr>
+                    <td><strong>{row.parameter}</strong></td>
+                    <td>
+                      {row.status === 'verified' && <span class="badge badge--commercial">Standard Spec</span>}
+                      {row.status === 'standard' && <span class="badge">Commercial Format</span>}
+                      {row.status === 'on-request' && <span class="badge badge--trial">Batch TDS on Request</span>}
+                    </td>
+                    <td>{row.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
